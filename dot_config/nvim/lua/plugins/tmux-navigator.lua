@@ -1,6 +1,9 @@
 return {
   {
     "christoomey/vim-tmux-navigator",
+    cond = function()
+      return vim.env.TMUX ~= nil and vim.env.TMUX ~= ""
+    end,
     cmd = {
       "TmuxNavigateLeft",
       "TmuxNavigateDown",
