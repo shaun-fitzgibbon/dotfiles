@@ -37,6 +37,8 @@ brew "giflib"
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Scan Git changes for secrets before committing
+brew "gitleaks"
 # GNU Privacy Guard (OpenPGP)
 brew "gnupg"
 # Manage your Java environment

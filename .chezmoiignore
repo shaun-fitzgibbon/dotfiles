@@ -7,6 +7,15 @@
 .oh-my-zsh/cache/completions/
 .oh-my-zsh/cache/grep-alias
 
+# Keep plaintext generated credentials and repository hooks out of the home state.
+.githooks
+.githooks/**
+.config/local-secrets
+.config/local-secrets/**
+**/.env
+**/.env.*
+!**/.env.example
+
 LICENSE
 README.md
 TODO.md

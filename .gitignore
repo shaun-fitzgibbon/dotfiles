@@ -1,1 +1,14 @@
 .DSstore
+
+# Local environment files and their chezmoi source names.
+.env
+.env.*
+dot_env
+dot_env.*
+private_dot_env
+private_dot_env.*
+!.env.example
+!dot_env.example
+
+/dot_config/local-secrets/
+/dot_config/private_local-secrets/
