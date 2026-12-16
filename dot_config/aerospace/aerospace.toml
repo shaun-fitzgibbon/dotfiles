@@ -3,7 +3,7 @@
 
 # Explicit workspace persistence replaces shortcut inference in version 2.
 config-version = 2
-persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "D", "S", "W"]
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "D", "L", "N", "S", "W"]
 
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
@@ -109,7 +109,7 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     alt-b = 'exec-and-forget open -a /Applications/Vivaldi.app'
     alt-i = 'exec-and-forget open -a /Applications/Zed.app'
     alt-d = 'exec-and-forget open -a /Applications/Discord.app'
-    alt-t = 'exec-and-forget open -a /Applications/Ghostty.app'
+    alt-t = ['workspace 2', 'exec-and-forget open -a /Applications/Rex.app']
     alt-n = 'exec-and-forget open -a /Applications/Notion.app'
     alt-o = 'exec-and-forget open -a /Applications/OBS.app/'
     alt-s = 'exec-and-forget open -a /Applications/Slack.app'
@@ -129,7 +129,7 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     alt-h = 'focus left'
     alt-j = 'focus down'
     alt-k = 'focus up'
-    alt-l = 'focus right'
+    alt-right = 'focus right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
     alt-shift-h = 'move left'
@@ -143,8 +143,8 @@ exec-on-workspace-change = ['/bin/bash', '-c',
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
     # In your config, you can drop workspace bindings that you don't need
-    alt-1 = 'workspace 1'
-    alt-2 = 'workspace 2'
+    alt-1 = ['workspace 1', 'exec-and-forget open -a /Applications/Vivaldi.app']
+    alt-2 = ['workspace 2', 'exec-and-forget open -a /Applications/Rex.app']
     alt-3 = 'workspace 3'
     alt-4 = 'workspace 4'
     alt-5 = 'workspace 5'
@@ -153,9 +153,12 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     alt-8 = 'workspace 8'
     alt-9 = 'workspace 9'
 
-    # Direct workspace navigation; keep Alt+D/S/W as app shortcuts.
+    # Direct workspace navigation; keep Alt+D/N/S/W as app shortcuts.
     alt-ctrl-d = 'workspace D'
-    alt-ctrl-s = 'workspace S'
+    alt-l = ['workspace L', 'exec-and-forget open -a /Applications/Linear.app']
+    alt-ctrl-l = ['workspace L', 'exec-and-forget open -a /Applications/Linear.app']
+    alt-ctrl-n = 'workspace N'
+    alt-ctrl-s = ['workspace S', 'exec-and-forget open -a /Applications/Slack.app']
     alt-ctrl-w = 'workspace W'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
@@ -218,7 +221,7 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     run = "move-node-to-workspace 1"
 
 [[on-window-detected]]
-    if.app-id = "com.mitchellh.ghostty"
+    if.app-id = "com.superlogical.rex"
     run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
@@ -228,6 +231,14 @@ exec-on-workspace-change = ['/bin/bash', '-c',
 [[on-window-detected]]
     if.app-id = "com.hnc.Discord"
     run = "move-node-to-workspace D"
+
+[[on-window-detected]]
+    if.app-id = "com.linear"
+    run = "move-node-to-workspace L"
+
+[[on-window-detected]]
+    if.app-id = "notion.id"
+    run = "move-node-to-workspace N"
 
 [[on-window-detected]]
     if.app-id = "com.tinyspeck.slackmacgap"
